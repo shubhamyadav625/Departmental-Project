@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSE Department - CVRU</title>
+<!-- Google Fonts for Modern Typography -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background: #f8fafc;
+        color: #334155;
+        line-height: 1.6;
+        overflow-x: hidden;
+    }
+
+    /* Header & Navigation */
+    header {
+        background: linear-gradient(135deg, #0f172a, #1e3a8a);
+        padding: 15px 40px;
+        color: white;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        transition: all 0.4s ease;
+    }
+
+    header.scrolled {
+        padding: 10px 40px;
+        background: rgba(15, 23, 42, 0.95);
+        backdrop-filter: blur(10px);
+    }
+
+    .logo-container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .brand-logo {
+        height: 50px;
+        width: auto;
+        object-fit: contain;
+        background: white;
+        padding: 4px;
+        border-radius: 6px;
+    }
+
+    .logo-text h1 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        line-height: 1.2;
+    }
+
+    .logo-text h3 {
+        font-size: 0.85rem;
+        color: #94a3b8;
+        font-weight: 400;
+    }
+
+    nav ul {
+        display: flex;
+        list-style: none;
+        gap: 5px;
+    }
+
+    nav ul li a {
+        color: #cbd5e1;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.95rem;
+        padding: 8px 14px;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+    }
+
+    nav ul li a:hover {
+        color: white;
+        background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* --- SECTION BACKGROUND CONFIGURATIONS --- */
+    
+    .section-wrapper {
+        width: 100%;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    
+    .section-wrapper.revealed {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    section {
+        padding: 90px 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    /* Individual Section Background Treatments */
+    #home-wrap {
+        background: linear-gradient(135deg, #f0f7ff, #e0f2fe);
+    }
+    
+    #about-wrap {
+        background: #ffffff;
+    }
+    
+    #faculty-wrap {
+        background: #f1f5f9; /* Soft ash gray */
+    }
+    
+    #semester-wrap {
+        background: #f5f3ff; /* Very light purple/lavender tint */
+    }
+    
+    #projects-wrap {
+        background: #f0fdf4; /* Fresh mint/light green tint */
+    }
+    
+    #placement-wrap {
+        background: linear-gradient(135deg, #1e293b, #0f172a); /* Premium dark background */
+    }
+    
+    #contact-wrap {
+        background: #ffffff;
+    }
+
+    /* Layout for Text + Figure alignment */
+    .section-layout {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 50px;
+        text-align: left;
+    }
+
+    .section-layout.reverse {
+        flex-direction: row-reverse;
+    }
+
+    .section-text {
+        flex: 1;
+    }
+
+    .section-visual {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .section-visual svg {
+        max-width: 100%;
+        height: auto;
+        max-height: 320px;
+        filter: drop-shadow(0 10px 15px rgba(0,0,0,0.08));
+    }
+
+    /* Central/Grid layouts */
+    .full-width-layout {
+        text-align: center;
+    }
+
+    section h2 {
+        font-size: 2.2rem;
+        color: #1e293b;
+        margin-bottom: 20px;
+        position: relative;
+        display: inline-block;
+        padding-bottom: 10px;
+    }
+
+    /* Dynamic heading colors for Dark Layouts */
+    #placement-wrap h2 {
+        color: #ffffff;
+    }
+
+    #placement-wrap p {
+        color: #94a3b8;
+    }
+
+    /* Alignment lines under headings */
+    .section-text h2::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 60px;
+        height: 4px;
+        background: #2563eb;
+        border-radius: 2px;
+    }
+
+    .full-width-layout h2::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: #2563eb;
+        border-radius: 2px;
+    }
+
+    section p {
+        font-size: 1.1rem;
+        color: #64748b;
+        margin-bottom: 20px;
+    }
+
+    .container-flex {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 30px;
+    }
+
+    /* Faculty Cards */
+    .card {
+        background: white;
+        padding: 25px 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        width: 260px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-top: 4px solid #3b82f6;
+        text-align: center;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 25px -5px rgba(0,0,0,0.08);
+    }
+
+    .card h3 {
+        color: #1e293b;
+        font-size: 1.15rem;
+        margin-bottom: 6px;
+    }
+
+    .card p {
+        font-size: 0.9rem;
+        color: #64748b;
+        margin: 0;
+    }
+
+    /* Interactive Semesters Layout */
+    .semester-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+    .semester-box {
+        background: #ffffff;
+        color: #1e3a8a;
+        font-weight: 600;
+        padding: 18px 10px;
+        border-radius: 10px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        border: 1px solid #e2e8f0;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+        font-size: 0.95rem;
+        text-align: center;
+    }
+
+    .semester-box:hover, .semester-box.active {
+        background: #2563eb;
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 15px rgba(37, 99, 235, 0.25);
+        border-color: #2563eb;
+    }
+
+    .semester-content-display {
+        background: white;
+        margin-top: 25px;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        text-align: left;
+        border-left: 5px solid #2563eb;
+        display: none;
+        animation: fadeIn 0.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .semester-content-display h4 {
+        color: #1e293b;
+        margin-bottom: 10px;
+        font-size: 1.2rem;
+    }
+
+    /* Project List */
+    .project-list {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .project-list li {
+        background: #ffffff;
+        color: #15803d;
+        border: 1px solid #bbf7d0;
+        padding: 12px 24px;
+        border-radius: 30px;
+        font-weight: 500;
+        transition: all 0.3s;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .project-list li:hover {
+        background: #10b981;
+        color: white;
+        border-color: #10b981;
+        transform: scale(1.05);
+    }
+
+    /* Placement Section Specifics */
+    .stat-box {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 25px;
+        border-radius: 12px;
+        min-width: 200px;
+        text-align: center;
+    }
+
+    .stat-box h4 {
+        font-size: 2.4rem;
+        color: #34d399; /* Vibrant emerald green for text on black */
+        margin-bottom: 5px;
+        font-weight: 700;
+    }
+
+    .stat-box p {
+        color: #cbd5e1 !important;
+    }
+
+    footer {
+        background: #0f172a;
+        color: #94a3b8;
+        text-align: center;
+        padding: 25px 20px;
+        font-size: 0.9rem;
+        border-top: 1px solid #334155;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 900px) {
+        .section-layout, .section-layout.reverse {
+            flex-direction: column;
+            text-align: center;
+            gap: 30px;
+        }
+
+        .section-text h2::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .project-list {
+            justify-content: center;
+        }
+    }
+
+    @media (max-width: 768px) {
+        header, header.scrolled {
+            flex-direction: column;
+            padding: 15px;
+            gap: 15px;
+        }
+
+        .logo-container {
+            flex-direction: column;
+            gap: 6px;
+            text-align: center;
+        }
+
+        nav ul {
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        nav ul li a {
+            font-size: 0.85rem;
+            padding: 6px 10px;
+        }
+
+        section {
+            padding: 60px 15px;
+        }
+
+        section h2 {
+            font-size: 1.8rem;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 300px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header id="main-header">
+    <div class="logo-container">
+        <img src="./dr-c-v-raman-university-squarelogo-1473163777277 - Copy (2).webp" alt="CVRU Logo" class="brand-logo">
+        <div class="logo-text">
+            <h1>CVRU</h1>
+            <h3>CSE Department</h3>
+        </div>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="#home-wrap">Home</a></li>
+            <li><a href="#about-wrap">About</a></li>
+            <li><a href="#faculty-wrap">Faculty</a></li>
+            <li><a href="#semester-wrap">Semesters</a></li>
+            <li><a href="#projects-wrap">Projects</a></li>
+            <li><a href="#placement-wrap">Placement</a></li>
+            <li><a href="#contact-wrap">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- 1. HOME SECTION -->
+<div id="home-wrap" class="section-wrapper">
+    <section id="home">
+        <div class="section-layout">
+            <div class="section-text">
+                <h2>Welcome to CSE Department</h2>
+                <p>Empowering future innovators through state-of-the-art technology, world-class research, and quality education.</p>
+            </div>
+            <div class="section-visual">
+                <svg viewBox="0 0 500 400" width="100%">
+                    <rect x="50" y="80" width="400" height="240" rx="15" fill="#1e293b"/>
+                    <rect x="70" y="100" width="360" height="180" rx="5" fill="#0f172a"/>
+                    <path d="M200 320 L180 360 L320 360 L300 320 Z" fill="#64748b"/>
+                    <rect x="160" y="360" width="180" height="15" rx="5" fill="#475569"/>
+                    <line x1="100" y1="130" x2="220" y2="130" stroke="#3b82f6" stroke-width="8" stroke-linecap="round"/>
+                    <line x1="100" y1="155" x2="170" y2="155" stroke="#10b981" stroke-width="8" stroke-linecap="round"/>
+                    <line x1="100" y1="180" x2="320" y2="180" stroke="#a855f7" stroke-width="8" stroke-linecap="round"/>
+                    <line x1="100" y1="205" x2="260" y2="205" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/>
+                    <circle cx="340" cy="145" r="35" fill="none" stroke="#3b82f6" stroke-width="3" stroke-dasharray="5 3"/>
+                    <circle cx="340" cy="145" r="15" fill="#3b82f6" opacity="0.7"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- 2. ABOUT SECTION -->
+<div id="about-wrap" class="section-wrapper">
+    <section id="about">
+        <div class="section-layout reverse">
+            <div class="section-text">
+                <h2>About Department</h2>
+                <p>The Computer Science & Engineering department provides quality education in software engineering, Artificial Intelligence, web development, data science, and modern computing technologies.</p>
+            </div>
+            <div class="section-visual">
+                <svg viewBox="0 0 500 400" width="100%">
+                    <circle cx="250" cy="200" r="80" fill="#e0f2fe" opacity="0.6"/>
+                    <circle cx="250" cy="200" r="50" fill="#bae6fd"/>
+                    <circle cx="250" cy="200" r="20" fill="#0284c7"/>
+                    <circle cx="120" cy="120" r="15" fill="#3b82f6"/>
+                    <circle cx="380" cy="120" r="15" fill="#10b981"/>
+                    <circle cx="140" cy="280" r="15" fill="#f59e0b"/>
+                    <circle cx="360" cy="280" r="15" fill="#a855f7"/>
+                    <line x1="250" y1="200" x2="120" y2="120" stroke="#0284c7" stroke-width="2" stroke-dasharray="4"/>
+                    <line x1="250" y1="200" x2="380" y2="120" stroke="#0284c7" stroke-width="2" stroke-dasharray="4"/>
+                    <line x1="250" y1="200" x2="140" y2="280" stroke="#0284c7" stroke-width="2" stroke-dasharray="4"/>
+                    <line x1="250" y1="200" x2="360" y2="280" stroke="#0284c7" stroke-width="2" stroke-dasharray="4"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- 3. FACULTY SECTION -->
+<div id="faculty-wrap" class="section-wrapper">
+    <section id="faculty" class="full-width-layout">
+        <h2>Faculty Members</h2>
+        <p>Our dedicated educators leading the upcoming software generation.</p>
+        <div class="container-flex">
+            <div class="card"><h3>Ashutosh Ranjan</h3><p>Head of Department</p></div>
+            <div class="card"><h3>Saurav singh</h3><p>Assistant Professor</p></div>
+            <div class="card"><h3>Deepak kr singh</h3><p>Assistant Professor</p></div>
+            <div class="card"><h3>Taqueer Akhtar</h3><p>Assistant Professor</p></div>
+            <div class="card"><h3>Nadir kamal</h3><p>Assistant Professor</p></div>
+            <div class="card"><h3>Raja kumar</h3><p>Assistant Professor</p></div>
+            <div class="card"><h3>Amit kunwar</h3><p>Assistant Professor</p></div>
+            <div class="card"><h3>Prabhat Ranjan</h3><p>Assistant Professor</p></div>
+            <div class="card"><h3>Sweta kumari</h3><p>Assistant Professor</p></div>
+            <div class="card"><h3>Tannu kumari</h3><p>Assistant Professor</p></div>
+            <div class="card"><h3>krishti kumari</h3><p>Assistant Professor</p></div>
+        </div>
+    </section>
+</div>
+
+<!-- 4. SEMESTER SECTION -->
+<div id="semester-wrap" class="section-wrapper">
+    <section id="semester" class="full-width-layout">
+        <h2>Semester Details</h2>
+        <p>Click on any semester to check core modules and subjects.</p>
+        
+        <div class="semester-grid">
+            <div class="semester-box" data-sem="1">1st Sem</div>
+            <div class="semester-box" data-sem="2">2nd Sem</div>
+            <div class="semester-box" data-sem="3">3rd Sem</div>
+            <div class="semester-box" data-sem="4">4th Sem</div>
+            <div class="semester-box" data-sem="5">5th Sem</div>
+            <div class="semester-box" data-sem="6">6th Sem</div>
+            <div class="semester-box" data-sem="7">7th Sem</div>
+            <div class="semester-box" data-sem="8">8th Sem</div>
+        </div>
+
+        <div id="sem-display" class="semester-content-display">
+            <h4 id="sem-title">Semester Details</h4>
+            <p id="sem-details" style="margin:0; font-size:1rem; color:#475569;"></p>
+        </div>
+    </section>
+</div>
+
+<!-- 5. PROJECTS SECTION -->
+<div id="projects-wrap" class="section-wrapper">
+    <section id="projects">
+        <div class="section-layout">
+            <div class="section-text">
+                <h2>Student Projects</h2>
+                <p>Innovative systems and production prototypes created successfully by our final year students.</p>
+                <ul class="project-list">
+                    <li>Library Management System</li>
+                    <li>Attendance System</li>
+                    <li>E-Commerce Website</li>
+                    <li>AI Chatbot</li>
+                </ul>
+            </div>
+            <div class="section-visual">
+                <svg viewBox="0 0 500 400" width="100%">
+                    <rect x="120" y="220" width="60" height="100" rx="4" fill="#64748b"/>
+                    <rect x="220" y="140" width="60" height="180" rx="4" fill="#2563eb"/>
+                    <rect x="320" y="80" width="60" height="240" rx="4" fill="#10b981"/>
+                    <line x1="80" y1="320" x2="420" y2="320" stroke="#cbd5e1" stroke-width="4"/>
+                    <path d="M150 200 L250 120 L350 60" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="350" cy="60" r="8" fill="#f59e0b"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- 6. PLACEMENT SECTION -->
+<div id="placement-wrap" class="section-wrapper">
+    <section id="placement">
+        <div class="section-layout reverse">
+            <div class="section-text">
+                <h2>Placement Statistics</h2>
+                <div class="container-flex" style="justify-content: flex-start;">
+                    <div class="stat-box">
+                        <h4 class="counter" data-target="18">0</h4>
+                        <p style="margin:0; font-size:0.9rem;">Highest Package</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4 class="counter" data-target="6">0</h4>
+                        <p style="margin:0; font-size:0.9rem;">Average Package</p>
+                    </div>
+                </div>
+                <p style="margin-top: 25px;"><strong>Top Recruiters:</strong> TCS, Infosys, Wipro, Accenture</p>
+            </div>
+            <div class="section-visual">
+                <svg viewBox="0 0 500 400" width="100%">
+                    <path d="M180 120 L320 120 L300 240 C280 270 220 270 200 240 Z" fill="#f59e0b"/>
+                    <rect x="235" y="250" width="30" height="60" fill="#d97706"/>
+                    <ellipse cx="250" cy="310" rx="60" ry="15" fill="#b45309"/>
+                    <polygon points="250,50 255,65 270,65 258,75 262,90 250,80 238,90 242,75 230,65 245,65" fill="#facc15"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- 7. CONTACT SECTION -->
+<div id="contact-wrap" class="section-wrapper">
+    <section id="contact" class="full-width-layout">
+        <h2>Contact Us</h2>
+        <div style="margin: 20px 0;">
+            <p>📧 Email:cvrucse@gmail.com</p>
+            <p style="margin-top: 10px;">📞 Phone: +91 6205992617</p>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <p>Designed with ❤️by Shubham </p>
+</footer>
+
+<!-- JavaScript for Panel Actions & Animations -->
+<script>
+    // 1. Scroll Reveal Animation for Section Wrappers
+    const wrappers = document.querySelectorAll('.section-wrapper');
+    
+    const revealSections = () => {
+        wrappers.forEach(wrap => {
+            const wrapTop = wrap.getBoundingClientRect().top;
+            const triggerPoint = window.innerHeight - 100;
+            
+            if(wrapTop < triggerPoint) {
+                wrap.classList.add('revealed');
+            }
+        });
+    };
+
+    // 2. Navbar Shrink & Scroll Observer trigger
+    const header = document.getElementById('main-header');
+    window.addEventListener('scroll', () => {
+        if(window.scrollY > 50) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+        revealSections();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(revealSections, 150);
+    });
+
+    // 3. Dynamic Semester Panel Content
+    const semesterData = {
+        "1": "Mathematics-I, Physics, Basic Electrical Engineering, Engineering Graphics, Communication Skills.",
+        "2": "Mathematics-II, Chemistry, Programming for Problem Solving (C), Basic Electronics, Workshop Practice.",
+        "3": "Data Structures & Algorithms, Digital Electronics, Discrete Mathematics, Object-Oriented Programming (C++).",
+        "4": "Operating Systems, Computer Organization & Architecture, Database Management Systems (DBMS), Python Programming.",
+        "5": "Design and Analysis of Algorithms, Software Engineering, Java Programming, Theory of Computation (TOC).",
+        "6": "Computer Networks, Compiler Design, Artificial Intelligence, Web Technologies, Department Elective-I.",
+        "7": "Cryptography & Network Security, Cloud Computing, Data Science/Machine Learning, Major Project Phase-1.",
+        "8": "Internet of Things (IoT), Professional Ethics, Industrial Training Evaluation, Major Project Grand Viva."
+    };
+
+    const semBoxes = document.querySelectorAll('.semester-box');
+    const displayWindow = document.getElementById('sem-display');
+    const displayTitle = document.getElementById('sem-title');
+    const displayDetails = document.getElementById('sem-details');
+
+    semBoxes.forEach(box => {
+        box.addEventListener('click', () => {
+            semBoxes.forEach(b => b.classList.remove('active'));
+            box.classList.add('active');
+            
+            const semNum = box.getAttribute('data-sem');
+            
+            displayTitle.innerText = `${semNum}th Semester - Core Subjects`;
+            if(semNum === "1") displayTitle.innerText = `1st Semester - Core Subjects`;
+            if(semNum === "2") displayTitle.innerText = `2nd Semester - Core Subjects`;
+            if(semNum === "3") displayTitle.innerText = `3rd Semester - Core Subjects`;
+            
+            displayDetails.innerText = semesterData[semNum];
+            displayWindow.style.display = 'block';
+        });
+    });
+
+    // 4. Animated Counters for Placement Statistics
+    const counters = document.querySelectorAll('.counter');
+    let counterActivated = false;
+
+    const startCounters = () => {
+        const placementWrap = document.getElementById('placement-wrap');
+        const sectionTop = placementWrap.getBoundingClientRect().top;
+        
+        if(sectionTop < window.innerHeight - 50 && !counterActivated) {
+            counterActivated = true;
+            counters.forEach(counter => {
+                counter.innerText = '0';
+                const target = +counter.getAttribute('data-target');
+                
+                let count = 0;
+                const updateCount = () => {
+                    if(count < target) {
+                        count++;
+                        counter.innerText = count + " LPA";
+                        setTimeout(updateCount, 60);
+                    } else {
+                        counter.innerText = target + " LPA";
+                    }
+                };
+                updateCount();
+            });
+        }
+    };
+    
+    window.addEventListener('scroll', startCounters);
+</script>
+
+</body>
+</html>
